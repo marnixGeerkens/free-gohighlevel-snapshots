@@ -1,0 +1,12 @@
+{
+  "name": "free-gohighlevel-snapshots",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "validate:inventory": "node scripts/validate-inventory.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
