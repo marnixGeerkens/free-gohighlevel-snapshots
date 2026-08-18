@@ -33,3 +33,9 @@ test('inventory totals and page schema match the visible public guide', async ()
     await rm(outDir, { recursive: true, force: true });
   }
 });
+
+test('repository declares the Pages publication workflow', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /actions\/deploy-pages@v4/);
+  assert.match(workflow, /npm run build/);
+});
